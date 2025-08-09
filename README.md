@@ -1,0 +1,2 @@
+# VehicleVision-System
+一个端到端的车载全景视觉系统。其特点是拥有一个基于Qt的远程UI，以及一个为NVIDIA Jetson设计的高性能引擎，支持多摄像头拼接、AI目标检测和低延迟RTSP推流。
