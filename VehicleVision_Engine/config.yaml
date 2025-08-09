@@ -1,0 +1,57 @@
+# 网络配置
+network:
+  control_port: 8001        # 监听UI控制指令的UDP端口
+  ui_ip: "10.0.0.2"      # 【重要】UI电脑的IP地址，用于发送反馈
+  ui_feedback_port: 8002    # UI电脑上接收反馈的端口
+  feedback_interval_ms: 100 # 发送反馈的间隔 (100ms = 10Hz)
+
+# GStreamer RTSP 推流器配置
+streamer:
+  rtsp_port: 8554shipinzhuangtaishenmedeyedoumeiyouxianshi12shi
+  rtsp_path: "/stream"
+
+# 摄像头配置
+camera:
+  # 最终输出的视频帧尺寸
+  output_width: 1920
+  output_height: 540
+  
+  # 原始摄像头硬件参数
+  capture_width: 1920
+  capture_height: 1080
+  capture_fps: 30
+  capture_format: "UYVY" #指定摄像头的原始输出格式
+
+  # 【重要】请根据 `v4l2-ctl --list-devices` 的输出，填写正确的摄像头设备ID
+  # 例如，如果左前摄像头是 /dev/video0，右前是 /dev/video1
+  jetson_ids:
+  # 前视模块使用
+   front_left: 0
+   front_right: 1
+  # 左视模块使用
+   left_front: 5
+   left_rear: 2
+  # 右视模块使用
+   right_front: 6
+   right_rear: 3
+  # 后视模块使用
+   center_rear: 4
+    # 为未来扩展预留
+    
+  # 【新】性能优化的GStreamer抓帧管线
+  # 使用 v4l2src，并明确指定格式，最后输出Python代码可用的BGR格式
+  gstreamer_pipeline: >-
+    v4l2src device={device} ! 
+    video/x-raw,format={format},width={width},height={height},framerate={fps}/1 ! 
+    nvvidconv ! 
+    video/x-raw, format=(string)BGRx ! 
+    videoconvert ! 
+    video/x-raw, format=(string)BGR ! 
+    appsink drop=true
+
+# 码率配置 (单位: kbps)
+bitrates:
+  high: 8000   # 8Mbps
+  medium: 4000 # 4Mbps
+  low: 2000    # 2Mbps
+  auto: 8000   # 自动模式下的默认值

@@ -1,0 +1,17 @@
+preview command:
+gst-launch-1.0 v4l2src device=/dev/video0 ! 'video/x-raw,format=UYVY,width=1920,height=1080,framerate=30/1' ! nvvidconv ! 'video/x-raw(memory:NVMM), format=NV12' ! nv3dsink
+
+
+preview and recording command:
+gst-launch-1.0 -e \
+v4l2src device=/dev/video0 ! \
+video/x-raw,format=UYVY,width=1920,height=1080,framerate=30/1 ! \
+tee name=splitter ! \
+queue ! nvvidconv ! "video/x-raw(memory:NVMM),format=NV12" ! \
+nvv4l2h264enc bitrate=8000000 insert-sps-pps=true ! \
+h264parse ! mp4mux ! filesink location=recording.mp4 \
+splitter. ! queue ! nvvidconv ! videoconvert ! ximagesink sync=false \
+identity name=signal_handler
+
+
+

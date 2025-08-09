@@ -1,0 +1,50 @@
+📁 VehicleVision_UI/
+┣ 📜 main.py                     # 应用程序主入口，创建和显示主窗口
+┣ 📜 config.yaml                 # 配置文件 (Jetson的IP地址, 端口号等)
+┃
+┣ 📂 ui/                         # UI相关文件
+┃ ┣ 📜 __init__.py
+┃ ┣ 📜 main_window.py            # 主窗口的UI布局 (PyQt/PySide)
+┃ ┗ 📜 video_display_widget.py   # 自定义视频显示控件，用于接收和渲染RTSP流
+┃
+┣ 📂 communication/               # 通信模块
+┃ ┣ 📜 __init__.py
+┃ ┗ 📜 jetson_client.py          # 核心客户端，负责与Jetson通信
+┃
+┗ 📂 assets/                      # 存放图标、字体等资源文件
+  ┗ 📜 icon.png
+
+
+
+📁 VehicleVision_Engine/
+┣ 📜 engine_main.py              # 引擎端主入口，启动所有服务
+┣ 📜 config.yaml                 # 引擎端配置文件 (相机ID, 码率具体数值等)
+┃
+┣ 📂 services/                    # 核心服务模块
+┃ ┣ 📜 __init__.py
+┃ ┣ 📜 control_server.py         # TCP服务器，接收并处理来自UI端的命令
+┃ ┣ 📜 status_manager.py         # 状态管理器，集中管理系统状态(相机/码率)
+┃ ┗ 📜 streamer.py               # 视频推流器 (基于GStreamer的RTSP服务器)
+┃
+┣ 📂 processing/                  # 图像处理流水线
+┃ ┣ 📜 __init__.py
+┃ ┣ 📜 camera_manager.py         # 摄像头管理器 (初始化、自检、抓帧)
+┃ ┗ 📜 video_pipeline.py         # 核心视频处理管线
+┃
+┣ 📂 vision_modules/               # 视觉算法模块
+┃ ┣ 📜 __init__.py
+┃ ┣ 📂 front_view/
+┃ ┃ ┣ 📜 __init__.py
+┃ ┃ ┗ 📜 params.yaml
+┃ ┣ 📂 rear_view/
+┃ ┣ 📂 left_view/
+┃ ┣ 📂 right_view/
+┃ ┗ 📂 surround_view/
+┃
+┣ 📂 ai_modules/                   # AI模型模块
+┃ ┣ 📜 __init__.py
+┃ ┣ 📜 base_detector.py
+┃ ┣ 📜 yolo_detector.py
+┃ ┗ 📜 lane_detector.py
+┃
+┗ 📜 yolov8n.pt                    # YOLOv8模型文件

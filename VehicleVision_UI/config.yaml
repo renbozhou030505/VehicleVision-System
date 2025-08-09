@@ -1,0 +1,12 @@
+# � VehicleVision_UI/config.yaml (最终修正版)
+
+# Jetson 引擎端的网络设置
+jetson:
+  ip: "10.0.0.5"      # Jetson的实际IP地址
+  control_port: 8001   # 发送UDP控制命令的目标端口
+  feedback_port: 8002  # 接收UDP反馈的本地端口
+
+# RTSP视频流配置
+rtsp:
+  # 【核心修正】将包含特殊字符 {ip} 的整个字符串用单引号包裹起来
+  url_template: 'rtsp://{ip}:8554/stream'
